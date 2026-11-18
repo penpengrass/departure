@@ -113,38 +113,28 @@ export function DetailDecide(Type_Line: any, td_detail: number, Des: string, Sen
 let AType = "";
 var DetailLine = '';
 //3つまとめて種別に案内を対応させる　変える余地ありそう(種別ごとに関数を作るとか)
-export function FDetail(Utype: any, Uobj: any, n: any, td: number, tr: number, distance: string) {
-    //console.log(Utype + ':' + td + ':' + tr);
-    if (Utype == '') {
+export function FDetail(Uobj: any, td: number, tr: number, distance: string) {
+    const _Type = Type[td][tr];
+    const _Number = Dtype[td];
+    if (_Type == '') {
         DetailLine = '';
-    } else if (Utype.includes(Uobj.Typea.type)) {
+    } else if (_Type.includes(Uobj.Typea.type)) {
         DetailLine = DetailDecide(Uobj.Typea.detail, td, Des[td][tr], AType, distance);//特急
-    } else if (Utype.startsWith(Uobj.Typeb.type)) {
+    } else if (_Type.startsWith(Uobj.Typeb.type)) {
         DetailLine = DetailDecide(Uobj.Typeb.detail, td, Des[td][tr], AType, distance);;//快急
-    } else if (Utype.startsWith(Uobj.Typec.type)) {
+    } else if (_Type.startsWith(Uobj.Typec.type)) {
         DetailLine = DetailDecide(Uobj.Typec.detail, td, Des[td][tr], AType, distance);
-    } else if (Utype.startsWith(Uobj.Typed.type)) {
-        //console.log(Utype);
-        if (Indexfile == 'index2.php') {
-            DetailLine = Uobj.Typed.detail[n];
-            console.log(DetailLine);
-        } else {
-            DetailLine = DetailDecide(Uobj.Typed.detail, td, Des[td][tr], AType, distance)
-        }
-    } else if (Utype.startsWith(Uobj.Typee.type)) {
-        //console.log(Utype);
-        if (Indexfile == 'index2.php') {
-            DetailLine = Uobj.Typee.detail[n];
-        } else {
-            DetailLine = DetailDecide(Uobj.Typee.detail, td, Des[td][tr], AType, distance);
-        }
-    } else if (Utype.startsWith(Uobj.Typef.type)) {
+    } else if (_Type.startsWith(Uobj.Typed.type)) {
+        DetailLine = DetailDecide(Uobj.Typed.detail, td, Des[td][tr], AType, distance)
+    } else if (_Type.startsWith(Uobj.Typee.type)) {
+        DetailLine = DetailDecide(Uobj.Typee.detail, td, Des[td][tr], AType, distance);
+    } else if (_Type.startsWith(Uobj.Typef.type)) {
         if (Uobj.Typef.type != '普通' && Uobj.Typef.type != '各駅停車') {
             DetailLine = DetailDecide(Uobj.Typef.detail, td, Des[td][tr], AType, distance);
         } else {
             DetailLine = "各駅にとまります";
         }
-    } else if (Utype.startsWith(Uobj.Typelocal.type)) {
+    } else if (_Type.startsWith(Uobj.Typelocal.type)) {
         DetailLine = "各駅にとまります";
     } else {
         DetailLine = "";
@@ -175,9 +165,7 @@ export function DetailShow(companyObject: any, distance: string, LLength = Table
     for (var td = 0; td < LLength; td++) {
         console.log(DetailLength[td]);
         for (var tr = 0; tr < DetailLength[td]; tr++) {
-            //console.log("Dtype[" + td + "]=" + Dtype[td]);
-            var _Type = trainTables[td].trains[tr].type
-            FDetail(_Type, companyObject, Dtype[td], td, tr, distance);
+            FDetail(companyObject, td, tr, distance);
             console.log("-------" + (td + 1) + "個目の表の" + (tr + 1) + "番目の詳細表示完了-------");
         }
         console.log("---" + (td + 1) + "個目の表の詳細表示終わり,ここから" + (td + 2) + "個目の表の詳細表示----");
@@ -189,9 +177,7 @@ export function NewDetailShow(companyObject: any, distance: string, LLength = Ta
     for (var td = 0; td < LLength; td++) {
         console.log(DetailLength[td]);
         for (var tr = 0; tr < DetailLength[td]; tr++) {
-            //console.log("Dtype[" + td + "]=" + Dtype[td]);
-            var _Type = trainTables[td].trains[tr].type
-            FDetail(_Type, companyObject, Dtype[td], td, tr, distance);
+            FDetail(companyObject, td, tr, distance);
             console.log("-------" + (td + 1) + "個目の表の" + (tr + 1) + "番目の詳細表示完了-------");
         }
         console.log("---" + (td + 1) + "個目の表の詳細表示終わり,ここから" + (td + 2) + "個目の表の詳細表示----");

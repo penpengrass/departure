@@ -1,7 +1,6 @@
 import { Meiobj } from './detailStopData/Meidenset';
 import { TypeColorChange, TypeColorChange2 } from "./module/colorSimpleSet";
 import { TypeTwoLetterDistance, DestinationTwoLetterDistance, JRLimitedNumber, holiday_F, NewAllLastShow, DestinationSet, TrainTypeSet } from "./module/firstDisplayEdit";
-import { FDetail, LastLetterRemove } from "./module/detailMainPut";
 import { getStationConfig } from './main';
 import { trainTables } from './types/trainTable';
 import { TType,TDes } from './types/constants';

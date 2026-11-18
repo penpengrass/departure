@@ -38,9 +38,9 @@ export const JRTokaiStations: StationRegistry = {
             AllTrainTypeReplace(1, 0, '快特', '快特(一部特別車)');
             AllTrainTypeReplace(1, 1, '特急', '特急(一部特別車)');
             AllTrainTypeReplace(1, 1, '快特', '快特(一部特別車)');
-            FDetail(Type[3][0], JRCeNobj, Dtype[3], 3, 0, "・");
+            FDetail(JRCeNobj, 3, 0, "・");
             AllWordChange(1, 0, Des, '名鉄名古屋', '名古屋');
-            FDetail(Type[1][0], Meiobj, Dtype[1], 1, 0, "・");
+            FDetail(Meiobj, 1, 0, "・");
             const _MeitetsuStops = trainTables[1].trains[0].stops ?? "";
             trainTables[1].trains[0].stops = _MeitetsuStops.replace('須ケ口・', '');
             AllWordChange(1, 0, Des, '名古屋', '名鉄名古屋');
@@ -106,7 +106,7 @@ export const JRTokaiStations: StationRegistry = {
         },
         onRender: () => {
             if (Type[0][0].includes('特急')) {
-                FDetail(Type[0][0], JRCeNobj, Dtype[0], 0, 0, "・");
+                FDetail(JRCeNobj, 0, 0, "・");
                 const _Number = trainTables[0].trains[0].trainNumber ?? NaN;
                 if (Nagahama.includes(_Number)) {
                     trainTables[0].trains[0].stops += '・長浜';
@@ -117,7 +117,7 @@ export const JRTokaiStations: StationRegistry = {
             var HidaNumber = JRLimitedNumber(1, 0);
             //console.log(HidaNumber);
             if (Type[1][0].includes('特急')) {
-                FDetail(Type[1][0], JRKaobj, Dtype[1], 1, 0, "・");
+                FDetail(JRKaobj, 1, 0, "・");
             } else if (Type[1][0] != '') {
                 trainTables[1].trains[0].stops = Des[1][0] + 'までの各駅';
             }
@@ -126,7 +126,7 @@ export const JRTokaiStations: StationRegistry = {
             } else if (HidaNumber == 15) {
                 DetailReplace(1, 0, '飛騨萩原・飛騨小坂・久々野', '飛騨萩原');
             }
-            FDetail(Type[2][0], JRCeNobj, Dtype[2], 2, 0, "・");
+            FDetail(JRCeNobj, 2, 0, "・");
             SpecialStop(2, '(幸)', '岡崎', '幸田', '・', 0.8);
             SpecialStop(2, '(三)', '蒲郡', '三河三谷', '・', 0.8);
             JRTokaiDetailShow(0);
@@ -146,7 +146,7 @@ export const JRTokaiStations: StationRegistry = {
         },
         onRender: () => {
             if (Type[0][0].includes('特急')) {
-                FDetail(Type[0][0], JRCeNobj, Dtype[0], 0, 0, "・");
+                FDetail(JRCeNobj, 0, 0, "・");
                 const _Number = trainTables[0].trains[0].trainNumber ?? NaN;
                 if (Nagahama.includes(_Number)) {
                     trainTables[0].trains[0].stops += '・長浜';
@@ -162,7 +162,7 @@ export const JRTokaiStations: StationRegistry = {
                 //Detail[0][0] = Des[0][0] + 'までの各駅';
             }
             const _Type = plainTrainTables[1].trains[0]?.type ?? "";
-            FDetail(_Type, JRCeNobj, Dtype[1], 1, 0, "・");
+            FDetail( JRCeNobj, 1, 0, "・");
             if (_Type.includes('快速')) {
                 trainTables[1].trains[0].stops = '穂積・西岐阜・' + trainTables[1].trains[0].stops;
             }

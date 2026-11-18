@@ -51,7 +51,7 @@ export function DesMiddle(td: number, tr: number, word: string) {
 }
 export function Maibara_Banner(td: number) {
     if (td == 1 && (Type[td - 1][0] == '新快速' || Type[td - 1][0] == '特急')) {
-        FDetail(Type[td - 1][0], JRobj, Dtype[0], td - 1, 0, "・");
+        FDetail(JRobj, td - 1, 0, "・");
         console.log("-----1個目の詳細完了------");
     }
     if (td == 3) {
@@ -59,7 +59,7 @@ export function Maibara_Banner(td: number) {
         if (Type[td - 1][0].includes('快速')) {
             stationN = '大垣';
             Des[2][0] = trainTables[2].trains[0].des_banner;
-            FDetail(Type[td - 1][0], JRCeNobj, Dtype[0], td - 1, 0, "・");
+            FDetail(JRCeNobj, td - 1, 0, "・");
             LastLetterRemove(td - 1, 0, '・');
             DetailReplace(2, 0, '岐阜', '岐阜までの各駅');
             stationN = '米原';
@@ -68,7 +68,7 @@ export function Maibara_Banner(td: number) {
 }
 export function Kitashinchi_Banner(td: number) {
     if (td == 2 && Type[1][0] == '快速' && Des[1][0] != '塚口' && Des[1][0] != '尼崎') {
-        FDetail(Type[td - 1][0], JRobj, Dtype[0], td - 1, 0, "・");
+        FDetail(JRobj, td - 1, 0, "・");
         if (Des[1][0].includes('新三田')) {
             DetailReplace(1, 0, '・三田から各駅', '');
         }
@@ -78,7 +78,7 @@ export function Yonago_Banner(td: number) {
     if (td == 3 && Type[td - 1][0].startsWith('快速')) {
         return;
     }
-    FDetail(Type[td - 1][0], JRSaninObj, Dtype[0], td - 1, 0, "・");
+    FDetail(JRSaninObj, td - 1, 0, "・");
     //ここに追加停車駅を入れる必要がある。
     JRSaninAddStop(td - 1);
     LastLetterRemove(td - 1, 0, '・');

@@ -97,12 +97,12 @@ for (var tr = 0; tr < orderNum; tr++) {
 if (station == '浅草駅') {
     var dDetail1 = document.getElementById('TDetail11');
     var dDetail2 = document.getElementById('TDetail21');
-    FDetail(Type[0][0], Tobuobj, Dtype[0], 0, 0, "・");
+    FDetail(Tobuobj, 0, 0, "・");
     LastLetterRemove(0, 0, '・');
-    FDetail(Type[1][0], Tobuobj, Dtype[0], 1, 0, "・");
+    FDetail(Tobuobj, 1, 0, "・");
     LastLetterRemove(1, 0, '・');
     stationN = '北千住';
-    FDetail(Type[2][0], Tobuobj, Dtype[0], 2, 0, "・");
+    FDetail(Tobuobj, 2, 0, "・");
     stationN = '浅草';
     let _Detail0 = trainTables[0].trains[0].stops;
     let _Detail1 = trainTables[1].trains[0].stops;

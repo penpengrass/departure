@@ -35,7 +35,7 @@ export const JRSanyoStations: StationRegistry = {
                     if (Type[td][tr].startsWith('こだま')) {
                         trainTables[td].trains[tr].stops = '各駅';
                     } else {
-                        FDetail(Type[td][tr], JRSSobj, Dtype[td], td, tr, "・");
+                        FDetail(JRSSobj, td, tr, "・");
                     }
                 }
             }
@@ -85,7 +85,7 @@ export const JRSanyoStations: StationRegistry = {
             Dtype = [1, 0];
             for (var td = 0; td < TablenumSub; td++) {
                 for (var tr = 0; tr < 2; tr++) {
-                    FDetail(Type[td][tr], JRSSobj, Dtype[td], td, tr, "・");
+                    FDetail(JRSSobj, td, tr, "・");
                     if (Type[td][tr].startsWith('こだま') || Type[td][tr].startsWith('つばめ')) {
                         trainTables[td].trains[tr].stops = '各駅';
                     }
@@ -155,7 +155,7 @@ export const JRSanyoStations: StationRegistry = {
                     if (L_hour > 20) {
                         JRSSobj.Typeb.detail = Stops.Sanyo_hikari;
                     }
-                    FDetail(Type[td][tr], JRSSobj, Dtype[td], td, tr, "・");
+                    FDetail(JRSSobj, td, tr, "・");
                     if (Type[td][tr].startsWith('こだま')) {
                         trainTables[td].trains[tr].stops = '各駅';
                     }

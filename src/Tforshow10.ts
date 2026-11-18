@@ -2,7 +2,6 @@ import { swapColumns, TypeTwoLetterDistance, DestinationTwoLetterDistance, Banse
 import { CarsDevideToLine, CarsInto } from "./module/carsEdit";
 import { TrainNumber } from "./module/firstDisplayEdit";
 import { TypeColorChange } from "./module/colorSimpleSet";
-import { FDetail, LastLetterRemove } from "./module/detailMainPut";
 import { JRK_Nobj, NagasakiAddStop } from "./detailStopData/JRK_S";
 import { TType,TDes } from "./types/constants";
 import { getStationConfig } from "./main";

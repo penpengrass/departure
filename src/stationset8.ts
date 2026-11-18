@@ -156,9 +156,9 @@ export const JRHokkaidouStations: StationRegistry = {
                     }
                 }
             }
-            FDetail(Type[1][0], JRHSobj, Dtype[0], 1, 0, "・");
+            FDetail(JRHSobj, 1, 0, "・");
             console.log("---2個目の表の詳細表示終了、この後1個目の表の詳細表示完了---");
-            FDetail(trainTables[0].trains[0].type, JRHSobj, Dtype[0], 0, 0, "・");
+            FDetail(JRHSobj, 0, 0, "・");
             for (var td = 0; td < Tablenum; td++) {
                 if (trainTables[td].trains[0].type == '普通') {
                     document.getElementById('TDetail' + (td + 1))!.textContent = HokkaidoCars(String(trainTables[td].trains[0].cars));
@@ -280,8 +280,7 @@ export const JRHokkaidouStations: StationRegistry = {
                 TypeColorChange(1, tr, '特急', 'red');
                 TypeColorChange(1, tr, '快速', 'orange');
             }
-            console.log(Dtype[0]);
-            FDetail(Type[0][0], JRHoobj, Dtype[0], 0, 0, "・");
+            FDetail(JRHoobj, 0, 0, "・");
             LastLetterRemove(0, 0, '・');
             JRHokkaidouShinDetailStop();
             document.getElementById('TDetail11')!.textContent = trainTables[0].trains[0].stops ?? "";

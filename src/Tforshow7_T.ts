@@ -12,12 +12,12 @@ Dtype = [0, 0, 0, 0, 0];
 DetailLength = [3, 3, 3, 3, 3];
 DestinationSet();
 for (var tr = 0; tr < orderNum; tr++) {
-    FDetail(Type[0][tr], JRCeNobj, Dtype[0], 0, tr, "・");
+    FDetail(JRCeNobj, 0, tr, "・");
 }
 //td_detail++;
 for (var tr = 0; tr < orderNum; tr++) {
     if (Type[1][tr].includes('特急') || Type[1][tr].includes('ﾎｰﾑﾗｲﾅｰ')) {
-        FDetail(Type[1][tr], JRCeNobj, Dtype[0], 1, tr, "・");
+        FDetail(JRCeNobj, 1, tr, "・");
         if (Stops.Nagahama.includes(TrainNumber[1][tr])) {
             DetailReplace(1, tr, '米原', '米原・長浜');
         }
@@ -28,7 +28,7 @@ for (var tr = 0; tr < orderNum; tr++) {
 for (var tr = 0; tr < orderNum; tr++) {
     var ShinanoNumber = JRLimitedNumber(2, tr);
     if (Type[2][tr].includes('特急') || Type[2][tr].includes('ホームライナー')) {
-        FDetail(Type[2][tr], JRChNobj, Dtype[0], 2, tr, "・");
+        FDetail(JRChNobj, 2, tr, "・");
         //特急しなのの停車駅変更
         DetailReplace_Set(2, tr, Stops.Kanayama, '千種', '金山・千種');
         DetailReplace_Set(2, tr, Stops.Ena, '中津川', '恵那・中津川');
@@ -41,7 +41,7 @@ for (var tr = 0; tr < orderNum; tr++) {
 }
 //td_detail++;
 for (var tr = 0; tr < orderNum; tr++) {
-    FDetail(Type[3][tr], Stops.JRKaobj, Dtype[0], 3, tr, "・");
+    FDetail(Stops.JRKaobj, 3, tr, "・");
     if (Des[3][tr] == '伊勢市' && Type[3][tr].startsWith('快速みえ')) {
         trainTables[3].trains[tr].stops += '・多気から各駅';
     }
@@ -57,7 +57,7 @@ for (var tr = 0; tr < orderNum; tr++) {
     } else {
         Dtype[4] = HidaDtype;
     }
-    FDetail(Type[4][tr], Stops.JRKaobj, Dtype[4], 4, tr, "・");
+    FDetail(Stops.JRKaobj, 4, tr, "・");
     LastLetterRemove(4, tr, '・');
     //console.log(HidaNumber);
     var H_kanayama = [1, 9, 15, 17, 19];

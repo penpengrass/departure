@@ -123,7 +123,7 @@ export const JREastShinkansenStations: StationRegistry = {
             }
             window.Dtype[2] = 1;
             for (var td = 0; td < 3; td++) {
-                FDetail(Type[td][0], Stops.JRSBobj, Dtype[0], td, 0, "・");
+                FDetail(Stops.JRSBobj, td, 0, "・");
                 if (trainTables[td].trains[0].stops != '') {
                     trainTables[td].trains[0].stops += "・" + Des[td][0];
                 }
