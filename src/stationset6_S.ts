@@ -142,7 +142,7 @@ export const JREastShinkansenStations: StationRegistry = {
             Shin_DetailReplace_Set_One(2, Stops.Kumagaya, '大宮', '熊谷・大宮');
             for (var td = 0; td < 3; td++) {
                 document.getElementById('TDetailtitle' + (td + 1) + '' + (0 + 1))!.textContent = trainTables[td].trains[0].stops ?? "";
-                DetailBanner(td, 0, 23, 1, 'TDetailtitle');
+                DetailBanner(td, 0, 23, 'TDetailtitle');
             }
             comment!.innerHTML = "臨時列車の有無や停車駅は不正確";
         }

@@ -14,17 +14,17 @@ function Kintetsu_One_Detail(Utype: any, Uobj: any, n: any, td: number, tr: numb
     if (Utype == '') {
         DetailLine = '';
     } else if (Utype.includes(Uobj.Typea.type)) {
-        DetailLine = DetailDecide(Uobj.Typea.detail, td, Des[td][tr], AType, distance);//特急
+        DetailLine = DetailDecide(Uobj.Typea.detail, td, tr, AType, distance);//特急
     } else if (Utype.startsWith(Uobj.Typeb.type)) {
-        DetailLine = DetailDecide(Uobj.Typeb.detail, td, Des[td][tr], AType, distance);;//快急
+        DetailLine = DetailDecide(Uobj.Typeb.detail, td, tr, AType, distance);;//快急
     } else if (Utype.startsWith(Uobj.Typec.type)) {
-        DetailLine = DetailDecide(Uobj.Typec.detail, td, Des[td][tr], AType, distance);
+        DetailLine = DetailDecide(Uobj.Typec.detail, td, tr, AType, distance);
     } else if (Utype.startsWith(Uobj.Typed.type)) {
-        DetailLine = DetailDecide(Uobj.Typed.detail, td, Des[td][tr], AType, distance);
+        DetailLine = DetailDecide(Uobj.Typed.detail, td, tr, AType, distance);
     } else if (Utype.startsWith(Uobj.Typee.type)) {
-        DetailLine = DetailDecide(Uobj.Typee.detail, td, Des[td][tr], AType, distance);
+        DetailLine = DetailDecide(Uobj.Typee.detail, td, tr, AType, distance);
     } else if (Utype.startsWith(Uobj.Typef.type)) {
-        DetailLine = DetailDecide(Uobj.Typef.detail, td, Des[td][tr], AType, distance);
+        DetailLine = DetailDecide(Uobj.Typef.detail, td, tr,  AType, distance);
     } else if (Utype.startsWith(Uobj.Typeg.type)) {
         DetailLine = Uobj.Typeg.detail[n];
     } else if (Utype.startsWith(Uobj.Typeh.type)) {

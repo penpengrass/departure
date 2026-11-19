@@ -1,4 +1,4 @@
-import { DetailShow, doallDetailShow } from "./module/detailMainPut";
+import { doallDetailShow } from "./module/detailMainPut";
 import { Kinobj } from "./detailStopData/Kindetailset";
 import { DetailReplace, whetherStop } from "./module/detailSimpleEdit";
 import { NewAllLastShow, DestinationWordChange, LineMarkAdd, DestinationSet, AllTrainTypeReplace, AllDestinationReplace, DestinationTwoLetterDistance, TrainTypeSet } from "./module/firstDisplayEdit";

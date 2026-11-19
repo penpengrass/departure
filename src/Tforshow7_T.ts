@@ -1,6 +1,6 @@
 import { JRCeNobj, JRChNobj } from "./detailStopData/JRNadetailset";
 import { TypeTwoLetterDistance, allTimeMarkErase, JRLimitedNumber, NewAllLastShow, holiday_F, AllClassSetting, DestinationSet, TrainTypeSet, DestinationTwoLetterDistance } from "./module/firstDisplayEdit";
-import { FDetail, DetailBanner } from "./module/detailMainPut";
+import { FDetail} from "./module/detailMainPut";
 import { DetailReplace, DetailReplace_Set, SpecialStop } from "./module/detailSimpleEdit";
 import { TrainNumber } from "./module/firstDisplayEdit";
 import { LastLetterRemove, doallDetailShow } from "./module/detailMainPut";

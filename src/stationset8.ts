@@ -5,7 +5,6 @@ import { JRNameDevide, AllTypeStartWordReplace, Bansenshow, AllClassSetting, Des
 import { TypeColorChange } from "./module/colorSimpleSet";
 import { FDetail, LastLetterRemove } from "./module/detailMainPut";
 import { TrainNumber } from "./module/firstDisplayEdit";
-import { DetailBannerOnce } from "./module/detailMainPut";
 import { JRHoobj, JRHSobj } from "./detailStopData/Hodetailset";
 import { getStationConfig } from "./main";
 import { JRHokkaidouShinDetailStop } from './detailStopData/Hodetailchange';
@@ -56,6 +55,12 @@ function JRHokkaidouLimited() {
         }
     }
     //console.log(ShinNumber);
+}
+function DetailBanner_Hokkaidou(td: number, Letter: number) {
+    var LDetail = document.getElementById("TDetail" + (td + 1))!.textContent;
+    if (LDetail.length < Letter) {
+        document.getElementById("TDetail" + (td + 1))!.classList.remove("news-banner__content");
+    }
 }
 export const JRHokkaidouStations: StationRegistry = {
     '札幌駅': {
@@ -248,7 +253,7 @@ export const JRHokkaidouStations: StationRegistry = {
             }
             //document.getElementById('supplement')!.textContent = '';
             for (var td = 0; td < Tablenum; td++) {
-                DetailBannerOnce(td, 20);
+                DetailBanner_Hokkaidou(td, 20);
             }
         }
     },
