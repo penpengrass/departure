@@ -125,7 +125,6 @@ if ($initialDataJson === false) {
   let company = '';
   window.NonGouflag = 0;
   window.TwoLetterDisflag = 0;
-  window.detailLength_one = 0;
   window.DetailLength = new Array(Tablenum);
   console.log(title[2].substr(0, 2));
   console.log(TT[1].length);

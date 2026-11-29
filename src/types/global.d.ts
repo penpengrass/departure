@@ -9,7 +9,6 @@ declare global {
     var L_min: number;
     var detailflag: number;
     var DetailLength: any[];
-    var detailLength_one: number;
     var NonGouflag: number;
     var holidayflag: number;
     var Dtype: number[];

@@ -25,8 +25,9 @@ export function StationInLine(station: string, TypeLine: any, startDtypenumber: 
     return -1;
 }
 //引数1つ目に路線の種別の配列，3つ目は空でいい
-export function DetailDecide(Type_Line: any, tableIndex: number, trainIndex: number, Sentence: string, distance: string, config?: StationConfig) {
+export function DetailDecide(Type_Line: any, tableIndex: number, trainIndex: number, distance: string, config?: StationConfig) {
     //前にDtypeが別の配列に移行していた場合戻す
+    var Sentence = '';
     //console.log("Dtype[tableIndex]=" + Dtype[tableIndex]);
     config = getStationConfig(window.station, Indexfile);
     const _Destination = Des[tableIndex][trainIndex];
@@ -120,18 +121,18 @@ export function FDetail(Uobj: any, td: number, tr: number, distance: string) {
     if (_Type == '') {
         DetailLine = '';
     } else if (_Type.includes(Uobj.Typea.type)) {
-        DetailLine = DetailDecide(Uobj.Typea.detail, td, tr, AType, distance);//特急
+        DetailLine = DetailDecide(Uobj.Typea.detail, td, tr, distance);//特急
     } else if (_Type.startsWith(Uobj.Typeb.type)) {
-        DetailLine = DetailDecide(Uobj.Typeb.detail, td, tr, AType, distance);;//快急
+        DetailLine = DetailDecide(Uobj.Typeb.detail, td, tr, distance);;//快急
     } else if (_Type.startsWith(Uobj.Typec.type)) {
-        DetailLine = DetailDecide(Uobj.Typec.detail, td, tr, AType, distance);
+        DetailLine = DetailDecide(Uobj.Typec.detail, td, tr, distance);
     } else if (_Type.startsWith(Uobj.Typed.type)) {
-        DetailLine = DetailDecide(Uobj.Typed.detail, td, tr, AType, distance)
+        DetailLine = DetailDecide(Uobj.Typed.detail, td, tr, distance)
     } else if (_Type.startsWith(Uobj.Typee.type)) {
-        DetailLine = DetailDecide(Uobj.Typee.detail, td, tr, AType, distance);
+        DetailLine = DetailDecide(Uobj.Typee.detail, td, tr, distance);
     } else if (_Type.startsWith(Uobj.Typef.type)) {
         if (Uobj.Typef.type != '普通' && Uobj.Typef.type != '各駅停車') {
-            DetailLine = DetailDecide(Uobj.Typef.detail, td, tr, AType, distance);
+            DetailLine = DetailDecide(Uobj.Typef.detail, td, tr, distance);
         } else {
             DetailLine = "各駅にとまります";
         }
@@ -190,7 +191,6 @@ export function doallDetailShow(BannerLength = 1, LLength = Tablenum) {
         for (var tr = 0; tr < DetailLength[td]; tr++) {
             LastLetterRemove(td, tr, '・');
             document.getElementById('TDetail' + (td + 1) + '' + (tr + 1))!.textContent = trainTables[td].trains[tr]?.stops ?? "";
-            //document.getElementById('TDetail' + (td + 1) + '' + (tr + 1))!.textContent = Detail[td][tr];
             DetailBanner(td, tr, BannerLength);
         }
     }
@@ -199,10 +199,9 @@ export function doallDetailShow(BannerLength = 1, LLength = Tablenum) {
 type BannerMessage = | { kind: "single"; text: string } | { kind: "split"; firstHalf: string; lastHalf: string };
 function DetailLineBreak(stopsMessage: string, letter: number, point: string): BannerMessage {
     const targetIndex = stopsMessage.indexOf(point, letter);
-    if (targetIndex < 0) {
+    if (stopsMessage.length <= letter) {
         return { kind: "single", text: stopsMessage };
     }
-
     const firstHalf = stopsMessage.substring(0, targetIndex);
     const lastHalf = stopsMessage.substring(targetIndex + point.length);
 
@@ -230,7 +229,7 @@ export function DetailBanner(td: number, tr: number, letterLimit: number, tag = 
         }
     }
     if (Indexfile == 'index4_S2.php') {
-        const bannerMessage = DetailLineBreak(_Detail, letterLimit, " ");
+        const bannerMessage = DetailLineBreak(_Detail, letterLimit, "・");
         if (bannerMessage.kind == "single") LDetail!.innerHTML = bannerMessage.text + '<br>' + "　　";
         else if (bannerMessage.kind == "split") {
             LDetail!.innerHTML = bannerMessage.firstHalf + '<br>' + bannerMessage.lastHalf;

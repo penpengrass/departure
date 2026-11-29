@@ -24,7 +24,6 @@ import { allswitchMihara } from "./module/displaySwitch";
 import { allJRColor, allJRWSZColor } from "./typeColor";
 import { JRMaibara_Detail } from './detailStopData/JRW_afterset';
 import { orange, red, blue, black, white } from './types/color'
-detailLength_one = 1;
 export var JRWSobj = {//色は文字
     Typea: { type: "のぞみ", color: orange, detail: limited, },
     Typeb: { type: "ひかり", color: red, detail: rapid, },

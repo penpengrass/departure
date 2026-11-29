@@ -15,7 +15,6 @@ export const JRSanyoStations: StationRegistry = {
         tableTitles: ['山陽・東海道新幹線 新大阪・東京方面', '山陽・九州新幹線 博多・鹿児島中央方面'],
         dtype: [1, 0],
         setup: () => {
-            detailLength_one = 2;
             detailflag = 2;
             var kodama1 = [875, 881, 931, 933, 935, 937, 941, 943, 945, 947, 949, 951, 953, 955, 957, 959, 961, 965, 967, 889];
             limitedjustnumber(TT[1], 1, 'のぞみ');
@@ -68,10 +67,10 @@ export const JRSanyoStations: StationRegistry = {
         name: '博多駅',
         company: '山陽新幹線',
         file: 'index4_S2.php',
+        dtype: [1, 0],
         nonGouFlag: 1,
         tableTitles: ['山陽・東海道新幹線 新大阪・東京方面', '九州新幹線 熊本・鹿児島中央方面'],
         setup: () => {
-            detailLength_one = 2;
             detailflag = 2;
             limitedjustnumber(TT[1], 1, 'のぞみ');
             limitedjustnumber(TT[0], 2, 'のぞみ');
@@ -82,7 +81,6 @@ export const JRSanyoStations: StationRegistry = {
         },
         onRender: () => {
             var TablenumSub = Tablenum;
-            Dtype = [1, 0];
             for (var td = 0; td < TablenumSub; td++) {
                 for (var tr = 0; tr < 2; tr++) {
                     FDetail(JRSSobj, td, tr, "・");
@@ -127,10 +125,10 @@ export const JRSanyoStations: StationRegistry = {
         name: '岡山駅',
         company: '山陽新幹線',
         file: 'index4_S2.php',
+        dtype: [1, 0],
         nonGouFlag: 1,
         tableTitles: ['山陽・東海道新幹線 新大阪・東京方面', '山陽・九州新幹線 博多・鹿児島中央方面'],
         setup: () => {
-            detailLength_one = 2;
             detailflag = 2;
             let kodama2 = [830, 832, 834, 836, 840, 842, 854, 856, 858, 860, 862, 866, 868, 870];
             let hikari1 = [681, 731, 733, 735];
@@ -148,7 +146,6 @@ export const JRSanyoStations: StationRegistry = {
             limitedjustnumber(TT[0], 2, 'のぞみ');
         },
         onRender: () => {
-            Dtype = [1, 0];
             console.log("--ここから詳細表示--");
             for (var td = 0; td < Tablenum; td++) {
                 for (var tr = 0; tr < 2; tr++) {

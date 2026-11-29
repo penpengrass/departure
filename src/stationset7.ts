@@ -191,11 +191,4 @@ export const JRTokaiStations: StationRegistry = {
 if (station == '豊橋駅') {
     Dtype[3] = 1;
 }
-if (station == '岐阜駅') {
-    detailLength_one = 1;
-} else if (station == '大垣駅') {
-    detailLength_one = 1;
-} else if (station == '名古屋駅' && Indexfile == 'index7_T.php') {
-    detailflag = 2;
-}
 export { };

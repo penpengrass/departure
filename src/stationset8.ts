@@ -10,12 +10,7 @@ import { getStationConfig } from "./main";
 import { JRHokkaidouShinDetailStop } from './detailStopData/Hodetailchange';
 import { comment } from './types/constants';
 import { trainTables, plainTrainTables } from './types/trainTable';
-var staflag = 0;
-window.Dtype = new Array(Tablenum);
-Dtype[0] = 0;
-Dtype[1] = 0;
 detailflag = 8;
-detailLength_one = 1;
 NonGouflag = 0;
 function HokkaidoCars(cars: string) {
     return 'この列車は' + cars + '両編成です。';
@@ -25,30 +20,29 @@ function Useat(car: string) {
 }
 function JRHokkaidouLimited() {
     for (var td = 0; td < Tablenum; td++) {
-        let _data_Length = Tablenums[td];
-        var LimitedName = new Array(_data_Length);
-        var matches = new Array(_data_Length);
         var LimitedNameLine = ['すずらん', '北斗', 'とかち', 'おおぞら'];
-        for (var tr = 0; tr < _data_Length; tr++) {
-            LimitedName[tr] = plainTrainTables[td].trains[tr]?.type ?? "";
-            //LimitedName[tr] = document.getElementById('TType' + (td + 1) + '' + (tr + 1))!.textContent;
+        for (var tr = 0; tr < Tablenums[td]; tr++) {
+            var LimitedName = plainTrainTables[td].trains[tr]?.type ?? "";
+            var matches: RegExpMatchArray | null;
             if (NonGouflag == 1) {
-                matches[tr] = LimitedName[tr].match(/(\D+)(\d+)/);
+                matches = LimitedName.match(/(\D+)(\d+)/);
             } else {
-                matches[tr] = LimitedName[tr].match(/([^0-9]+)(\d+)([^0-9]+)/);
+                matches = LimitedName.match(/([^0-9]+)(\d+)([^0-9]+)/);
             }
-            if (matches[tr]) {
-                if (matches[tr][1].length < 7) {
-                    document.getElementById("WName" + (td + 1) + "" + (tr + 1))!.textContent = matches[tr][2] + "号";
-                    if (LimitedNameLine.includes(matches[tr][1])) {
-                        trainTables[td].trains[tr].type = '特急' + matches[tr][1];
+            if (matches) {
+                if (matches[1].length < 7) {
+                    document.getElementById("WName" + (td + 1) + "" + (tr + 1))!.textContent = matches[2] + "号";
+                    if (LimitedNameLine.includes(matches[1])) {
+                        Type[td][tr] = '特急' + matches[1];
+                        trainTables[td].trains[tr].type = '特急' + matches[1];
                     } else {
-                        trainTables[td].trains[tr].type = matches[tr][1];
+                        Type[td][tr] = matches[1];
+                        trainTables[td].trains[tr].type = matches[1];
                     }
                     if (Type[td][tr].includes("特急")) document.getElementById("TName" + (td + 1) + "" + (tr + 1))!.style.color = "red";
                 }
                 //console.log(ShinNumber);
-                //ShinNumber[td][tr] = matches[tr][2];
+                //ShinNumber[td][tr] = matches[2];
             } else {
                 //console.log(td + 1 + '個目の表の' + (tr + 1) + '番目の表示はJRNameDevideとマッチしない');
             }
