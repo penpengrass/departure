@@ -177,7 +177,6 @@ export const JRTokaiStations: StationRegistry = {
         tableTitles: ['東海道線(豊橋・武豊方面)', '東海道線(岐阜・大垣方面)', '中央線(多治見・中津川方面)', '関西線(四日市・松阪方面)', '高山線(美濃太田・高山方面)'],
         file: 'index7_T.php',
         setup: () => {
-            detailflag = 2;
             TrainNameDevide('特急ひだ', 1, 4);
             limitednumber(TT[2], 1, '特急しなの');
             limitednumber(TT[3], 1, '特急南紀');

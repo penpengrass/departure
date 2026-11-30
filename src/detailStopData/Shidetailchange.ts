@@ -1,5 +1,4 @@
 import { DeleteStopping, AddStopping } from "../module/firstDetailEdit";
-import { TrainNumber } from "../module/firstDisplayEdit";
 import { trainTables } from "../types/trainTable";
 import { Sunport, Ishiduti, Uzushio, Uwakai, Shiokaze, Mrapid } from "./Shidetailset";
 var time0 = document.getElementById('THour11');

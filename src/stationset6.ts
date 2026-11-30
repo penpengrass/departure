@@ -271,7 +271,6 @@ export const JREast6Stations: StationRegistry = {
             limitednumber(TT[1], 2, 'ひたち');
             limitednumber(TT[1], 52, 'ときわ');
             limitednumber(TT[1], 1, '湘南');
-            detailflag = 2;
         }
     },
     '品川駅': {
@@ -287,7 +286,6 @@ export const JREast6Stations: StationRegistry = {
             limitednumber(TT[0], 1, '湘南');
             limitednumber(TT[2], 2, '成田ｴｸｽﾌﾟﾚｽ');
             limitednumber(TT[3], 1, '成田ｴｸｽﾌﾟﾚｽ');
-            detailflag = 2;
         }
     },
     '上野駅': {
@@ -563,8 +561,6 @@ export const JREast6Stations: StationRegistry = {
             limitednumber2(TT[5], NEX_Chiba1, '成田エクスプレス');
             limitednumber(TT[0], 2, 'しおさい');
             limitednumber(TT[4], 1, 'しおさい');
-            //号数を交互表示するため
-            detailflag = 2;
         },
         onRender: () => {
             NonGouflag = 0;

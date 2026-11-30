@@ -54,8 +54,6 @@ export const JREastShinkansenStations: StationRegistry = {
             limitedjustnumber(TT[1], 202, 'やまびこ*');
             limitedjustnumber(TT[1], 50, 'やまびこ+');
             limitedjustnumber(TT[1], 122, 'やまびこ');
-            detailflag = 4;
-
         },
         onRender: () => {
             for (var tr = 0; tr < orderNum; tr++) {
@@ -72,11 +70,10 @@ export const JREastShinkansenStations: StationRegistry = {
         company: '新幹線',
         tableTitles: ['北陸新幹線', '上越新幹線', '新幹線 大宮 上野 東京方面'],
         file: 'index6_S.php',
+        dtype:[0, 0, 0],
         nonGouFlag: 0,
         setup: () => {
             DetailLength = [1, 1, 1];
-            window.Dtype = [0, 0, 0];
-            detailflag = 2;
             limitedjustnumber(TT[0], 551, 'はくたか');
             limitedjustnumber(TT[0], 601, 'あさま');
             limitedjustnumber(TT[1], 301, 'とき');
@@ -147,12 +144,4 @@ export const JREastShinkansenStations: StationRegistry = {
             comment!.innerHTML = "臨時列車の有無や停車駅は不正確";
         }
     }
-}
-//Tforshow6_S.tsをインタフェース化した際に削除する.。
-if (station == '仙台駅') {
-    detailflag = 4;
-} else if (station == '高崎駅') {
-    DetailLength = [1, 1, 1];
-    window.Dtype = [0, 0, 0];
-    detailflag = 2;
 }

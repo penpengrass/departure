@@ -1,8 +1,5 @@
 import { DetailShow, doallDetailShow } from "./module/detailMainPut";
-import { DetailReplace } from "./module/detailSimpleEdit";
 import { NewAllLastShow, TwoLetterDistance, flagmarkerase } from "./module/firstDisplayEdit";
-import { TypeColorChange, JREScolor } from "./module/colorSimpleSet";
-import { FourLetters, TrainNumber } from "./module/firstDisplayEdit";
 import { JRNewNameNumberDevide } from "./module/firstDisplayEdit";
 import { JRSBobj } from "./detailStopData/JREShindetailset";
 import { Seventeen } from "./detailStopData/JRTohokuShinset";

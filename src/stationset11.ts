@@ -8,8 +8,6 @@ export const TobuStations: StationRegistry = {
         file: 'index11.php',
         dtype: [0, 0, 0],
         setup: () => {
-            //Dtype = [0, 0, 0];
-            detailflag = 2;
             RailNumberDevide(3, 2, 1);
             DestinationDevide(['赤城', '太田', '伊勢崎', '葛生', '館林'], 1, 0);
             limitednumber(TT[0], 1, 'りょうもう');

@@ -2,7 +2,6 @@ import { JRWSHobj } from './detailStopData/JRHokuShindetailset';
 import { DetailShow, doallDetailShow } from "./module/detailMainPut";
 import { DetailReplace } from "./module/detailSimpleEdit";
 import { JRLimitedDevide, JRNameDevide, Bansenshow, NewAllLastShow, DestinationSet, TrainTypeSet, DestinationWordChange, DestinationTwoLetterDistance } from "./module/firstDisplayEdit";
-import { TrainNumber } from "./module/firstDisplayEdit";
 import { allJRWTrainNameColor, DesMiddle } from "./module/displayEdit4";
 import { allJRColor, allJRSSColor } from "./typeColor";
 import * as Stops from "./detailStopData/JRHokuShindetailset";

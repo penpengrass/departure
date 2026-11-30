@@ -1,5 +1,4 @@
 import { TDes } from './../types/constants';
-import { TrainNumber } from "./firstDisplayEdit";
 import { DesMiddle } from "./displayEdit4";
 import { WName, WDes, WType, TType } from "../types/constants";
 import { trainTables } from "../types/trainTable";

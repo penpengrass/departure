@@ -18,7 +18,6 @@ export const JRKyushuStations: StationRegistry = {
         nonGouFlag: 0,
         file: 'index10.php',
         setup: () => {
-            detailflag = 2;
             NonGouflag = 0;
             limitednumber(TT[0], 4, '特急きらめき');
             limitednumber(TT[1], 1, '特急きらめき');
@@ -93,7 +92,6 @@ export const JRKyushuStations: StationRegistry = {
             , '鹿児島線 久留米 大牟田方面(特急)', '鹿児島線 久留米 大牟田方面(快速 普通)'],
         file: 'index10.php',
         setup: () => {
-            detailflag = 2;
             NonGouflag = 0;
             let trainName = ['特急リレーかもめ', 'リレーかもめ', '特急ゆふいんの森', '特急かささぎ', 'ハウステンボス･みどり', '特急みどり', 'みどり(リレーかもめ)', '特急ゆふ', '特急ゆふ73号'];
             TrainNameLineIncludeDevide(trainName, 1, 0);
@@ -163,7 +161,6 @@ export const JRKyushuStations: StationRegistry = {
         file: 'index10.php',
         dtype: [0],
         setup: () => {
-            detailflag = 2;
             TrainNameDevide('長与', 2, 1);
             const nagasaki
                 = [2, 4, 8, 12, 14, 18, 22, 26, 30, 34, 38, 42, 46, 48, 50, 52, 54, 56, 58, 60, 64, 66, 102];

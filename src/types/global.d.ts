@@ -7,8 +7,7 @@ declare global {
     var JRShinkansenflag: number;
     var L_hour: number;
     var L_min: number;
-    var detailflag: number;
-    var DetailLength: any[];
+    var DetailLength: number[];
     var NonGouflag: number;
     var holidayflag: number;
     var Dtype: number[];

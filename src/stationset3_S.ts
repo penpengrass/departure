@@ -16,7 +16,7 @@ for (var td = 0; td < Tablenum; td++) {
     ATOStable[td] = document.getElementById("TATOSTable" + (td + 1));
 }
 var YamagataRapid = [123, 157];
-var Zaou = [201, 123, 205, 53, 133, 135, 137, 61, 141, 143, 67, 145, 149, 215, 157, 69, 223];
+var Zaou = [201, 123, 205, 53, 133, 135, 137, 61, 141, 143, 67, 145, 149, 153, 157, 69, 223];
 var Shirakawa = [50];
 var Oyama = [202];
 var annnaka = [602, 604, 608, 610, 612, 614, 618, 622, 626, 628, 630, 632];
@@ -98,7 +98,7 @@ export const ShinkansenStations: StationRegistry = {
                     if (trainTables[td].trains[tr].stops != '') {
                         trainTables[td].trains[tr].stops += "・" + _Des;
                     }
-                    DestinationTwoLetterDistance(td, tr,TDes, 0.5, 0.7)
+                    DestinationTwoLetterDistance(td, tr, TDes, 0.5, 0.7)
                 }
             }
             DetailLength = [1, 1];
@@ -387,7 +387,3 @@ export const ShinkansenStations: StationRegistry = {
         }
     }
 };
-//Tforshow3_T.tsをインタフェース化した際に削除する。
-if (station == '福島駅') {
-    detailflag = 2;
-}

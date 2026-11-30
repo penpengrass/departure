@@ -4,13 +4,10 @@ import { StationRegistry, StationConfig } from './types/station';
 import { JRNameDevide, AllTypeStartWordReplace, Bansenshow, AllClassSetting, DestinationSet, TrainTypeSet } from "./module/firstDisplayEdit";
 import { TypeColorChange } from "./module/colorSimpleSet";
 import { FDetail, LastLetterRemove } from "./module/detailMainPut";
-import { TrainNumber } from "./module/firstDisplayEdit";
 import { JRHoobj, JRHSobj } from "./detailStopData/Hodetailset";
-import { getStationConfig } from "./main";
 import { JRHokkaidouShinDetailStop } from './detailStopData/Hodetailchange';
 import { comment } from './types/constants';
 import { trainTables, plainTrainTables } from './types/trainTable';
-detailflag = 8;
 NonGouflag = 0;
 function HokkaidoCars(cars: string) {
     return 'この列車は' + cars + '両編成です。';
@@ -191,8 +188,9 @@ export const JRHokkaidouStations: StationRegistry = {
             }
             var teine = [35, 47, 59, 71, 83, 95, 117];
             if (Type[3][0].includes('快速エアポート')) {
+                const trainNumber = trainTables[3].trains[0].trainNumber ?? NaN;
                 var Teine_Detail = '';
-                if (teine.includes(TrainNumber[3])) {
+                if (teine.includes(trainNumber)) {
                     Teine_Detail = '桑園・琴似・手稲から各駅です';
                 } else {
                     Teine_Detail = '桑園・琴似・手稲・小樽築港・南小樽です。';
@@ -207,6 +205,7 @@ export const JRHokkaidouStations: StationRegistry = {
             if (Des[2][0] == '旭川' && Type[2][0].includes('特急')) {
                 var cars = '５';
                 var cardetail = '全車指定席です。';
+                const trainNumber = trainTables[2].trains[0].trainNumber;
                 console.log(dToAsahi);
                 if (Type[2][0].includes('ライラック')) {
                     cars = '６';
@@ -214,13 +213,13 @@ export const JRHokkaidouStations: StationRegistry = {
                 }
                 dToAsahi!.innerHTML = HokkaidoCars(cars) + "　"
                     + cardetail + "　<span class='Cstops'>停車駅は岩見沢・美唄・砂川・滝川・深川です。</span>";
-                if (TrainNumber[2] == 13) {
+                if (trainNumber == 13) {
                     dToAsahi!.innerHTML += '  この列車は旭川で網走行き特別快速大雪に接続します';
-                } else if (TrainNumber[2] == 17) {
+                } else if (trainNumber == 17) {
                     dToAsahi!.innerHTML += '  この列車は旭川で稚内行き<span class="CLapidcolor">特急サロベツ1号</span>に接続します';
-                } else if (TrainNumber[2] == 33) {
+                } else if (trainNumber == 33) {
                     dToAsahi!.innerHTML += '  この列車は旭川で網走行き特別快速大雪に接続します';
-                } else if (TrainNumber[2] == 37) {
+                } else if (trainNumber == 37) {
                     dToAsahi!.innerHTML += '  この列車は旭川で稚内行き<span class="CLapidcolor">特急サロベツ3号</span>に接続します';
                 }
             } else if (Des[2][0] == '網走') {

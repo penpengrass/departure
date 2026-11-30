@@ -294,22 +294,11 @@ export var TrainNumber = new Array(Tablenum);
 export var Lname = new Array(Tablenum);
 //console.log("detailflag=" + detailflag);
 for (var td = 0; td < Tablenum; td++) {
-    if (detailflag > 1) {
-        TrainNumber[td] = new Array(orderNum);
-        Lname[td] = new Array(orderNum);
-    }
+    TrainNumber[td] = new Array(orderNum);
+    Lname[td] = new Array(orderNum);
     for (var tr = 0; tr < Tablenums[td]; tr++) {
-        if (detailflag > 1 && detailflag != 8) {
-            //console.log(JRLimitedName(td, tr,1) + ':' + td + ':' + tr)
-            TrainNumber[td][tr] = Number.parseInt(JRLimitedNumber(td, tr));
-            //console.log(typeof number[td][tr]);
-            Lname[td][tr] = JRLimitedName(td, tr, 1);
-        } else {
-            //console.log(JRLimitedName(td,0,1));
-            TrainNumber[td] = Number.parseInt(JRLimitedNumber(td, 0));
-            Lname[td] = JRLimitedName(td, 0, 1);
-            break;
-        }
+        TrainNumber[td][tr] = Number.parseInt(JRLimitedNumber(td, tr));
+        Lname[td][tr] = JRLimitedName(td, tr, 1);
     }
 }
 //条件で色変更
@@ -326,7 +315,7 @@ export function Bansenshow(flag = 0, LLength = Tablenum) {
     //console.log(doBNumber[1][0].textContent);
     for (var td = 0; td < LLength; td++) {
         for (var tr = 0; tr < Tablenums[td]; tr++) {
-            var _TrackNum=trainTables[td].trains[tr].trackNumber;
+            var _TrackNum = trainTables[td].trains[tr].trackNumber;
             if (_TrackNum != "") {
                 var Line = _TrackNum;
                 if (flag == 0) {
@@ -417,7 +406,7 @@ export function TrainTypeWordChange(td: number, tr: number, Before: string, Afte
     }
 }
 export function DestinationWordChange(td: number, tr: number, Before: string, After: string) {
-   var _Destination
+    var _Destination
     if (trainTables[td].trains[tr].destination) {
         _Destination = trainTables[td].trains[tr].destination;
     } else {
@@ -443,9 +432,9 @@ export function AllDestinationReplace(td: number, tr: number, keyword: string, A
 export function AllTrainTypeReplace(td: number, tr: number, keyword: string, AfterWord: string) {
     var _train
     if (trainTables[td].trains[tr].type) {
-         _train = trainTables[td].trains[tr].type;
+        _train = trainTables[td].trains[tr].type;
     } else {
-         _train = plainTrainTables[td].trains[tr]?.type ?? "";
+        _train = plainTrainTables[td].trains[tr]?.type ?? "";
     }
     const _word = String(_train);
     if (_word.includes(keyword)) {

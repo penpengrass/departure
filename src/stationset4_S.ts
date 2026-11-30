@@ -15,7 +15,6 @@ export const JRSanyoStations: StationRegistry = {
         tableTitles: ['山陽・東海道新幹線 新大阪・東京方面', '山陽・九州新幹線 博多・鹿児島中央方面'],
         dtype: [1, 0],
         setup: () => {
-            detailflag = 2;
             var kodama1 = [875, 881, 931, 933, 935, 937, 941, 943, 945, 947, 949, 951, 953, 955, 957, 959, 961, 965, 967, 889];
             limitedjustnumber(TT[1], 1, 'のぞみ');
             limitedjustnumber(TT[0], 2, 'のぞみ');
@@ -71,7 +70,6 @@ export const JRSanyoStations: StationRegistry = {
         nonGouFlag: 1,
         tableTitles: ['山陽・東海道新幹線 新大阪・東京方面', '九州新幹線 熊本・鹿児島中央方面'],
         setup: () => {
-            detailflag = 2;
             limitedjustnumber(TT[1], 1, 'のぞみ');
             limitedjustnumber(TT[0], 2, 'のぞみ');
             limitedjustnumber(TT[0], 600, 'みずほ');
@@ -129,7 +127,6 @@ export const JRSanyoStations: StationRegistry = {
         nonGouFlag: 1,
         tableTitles: ['山陽・東海道新幹線 新大阪・東京方面', '山陽・九州新幹線 博多・鹿児島中央方面'],
         setup: () => {
-            detailflag = 2;
             let kodama2 = [830, 832, 834, 836, 840, 842, 854, 856, 858, 860, 862, 866, 868, 870];
             let hikari1 = [681, 731, 733, 735];
             limitednumber2(TT[1], hikari1, 'ひかり');

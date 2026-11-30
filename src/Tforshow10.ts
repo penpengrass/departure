@@ -1,8 +1,6 @@
 import { swapColumns, TypeTwoLetterDistance, DestinationTwoLetterDistance, Bansenshow, AllClassSetting, NewAllLastShow, DestinationSet } from "./module/firstDisplayEdit";
 import { CarsDevideToLine, CarsInto } from "./module/carsEdit";
-import { TrainNumber } from "./module/firstDisplayEdit";
 import { TypeColorChange } from "./module/colorSimpleSet";
-import { JRK_Nobj, NagasakiAddStop } from "./detailStopData/JRK_S";
 import { TType,TDes } from "./types/constants";
 import { getStationConfig } from "./main";
 var Guidance = document.getElementById("guidance");

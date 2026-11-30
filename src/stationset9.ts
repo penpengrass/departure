@@ -70,7 +70,6 @@ function LocalShow(td: number, tr: number, color: string) {
         }
     }
 }
-detailflag = 9;
 var Detail_title = document.getElementById('TDetailtitle2');
 export const JRShikokuStations: StationRegistry = {
     '高松駅': {
