@@ -88,7 +88,6 @@ export const JRSanyoStations: StationRegistry = {
                     if (Des[td][tr] == '小倉') {
                         trainTables[td].trains[tr].stops = '小倉までとまりません';
                     }
-                    Dtype = [1, 0];
                 }
             }
             for (var tr = 0; tr < 2; tr++) {
@@ -154,7 +153,6 @@ export const JRSanyoStations: StationRegistry = {
                         trainTables[td].trains[tr].stops = '各駅';
                     }
                     //DetailBanner(td, tr, 25);
-                    Dtype = [1, 0];
                 }
                 JRSSobj.Typeb.detail = Stops.Sanyo_hikari;
             }

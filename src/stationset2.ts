@@ -9,8 +9,9 @@ import { comment } from './types/constants';
 //3つまとめて種別に案内を対応させる　変える余地ありそう(種別ごとに関数を作るとか)
 let AType = "";
 var DetailLine = '';
-function Kintetsu_One_Detail(Utype: any, Uobj: any, n: any, td: number, tr: number, distance: string) {
+function Kintetsu_One_Detail(Utype: any, Uobj: any, td: number, tr: number, distance: string) {
     //console.log(Utype + ':' + td + ':' + tr);
+    const _Dtype = Dtype[td];
     if (Utype == '') {
         DetailLine = '';
     } else if (Utype.includes(Uobj.Typea.type)) {
@@ -26,9 +27,9 @@ function Kintetsu_One_Detail(Utype: any, Uobj: any, n: any, td: number, tr: numb
     } else if (Utype.startsWith(Uobj.Typef.type)) {
         DetailLine = DetailDecide(Uobj.Typef.detail, td, tr, distance);
     } else if (Utype.startsWith(Uobj.Typeg.type)) {
-        DetailLine = Uobj.Typeg.detail[n];
+        DetailLine = Uobj.Typeg.detail[_Dtype];
     } else if (Utype.startsWith(Uobj.Typeh.type)) {
-        DetailLine = Uobj.Typeh.detail[n];
+        DetailLine = Uobj.Typeh.detail[_Dtype];
     } else if (Utype.startsWith(Uobj.Typelocal.type)) {
         DetailLine = "各駅にとまります";
     } else {
@@ -42,9 +43,8 @@ function AllKintetsuDetailShow(companyObject: any, distance: string, LLength = T
     console.log("---ここから1個目の表の詳細表示----");
     for (var td = 0; td < LLength; td++) {
         for (var tr = 0; tr < DetailLength[td]; tr++) {
-            //console.log("Dtype[" + td + "]=" + Dtype[td]);
             var _Type = trainTables[td].trains[tr].type
-            Kintetsu_One_Detail(_Type, companyObject, Dtype[td], td, tr, distance);
+            Kintetsu_One_Detail(_Type, companyObject, td, tr, distance);
             console.log("-------" + (td + 1) + "個目の表の" + (tr + 1) + "番目の詳細表示完了-------");
         }
         console.log("---" + (td + 1) + "個目の表の詳細表示終わり,ここから" + (td + 2) + "個目の表の詳細表示----");

@@ -56,22 +56,16 @@ export function alterUTL(td, tr, keyword) {
     var LType = document.getElementById('TType' + (td + 1) + (tr + 1));
     var LName = document.getElementById('TName' + (td + 1) + (tr + 1));
     var Another = Type[td][tr].replace(keyword, '');
-    //console.log(td + '' + tr + JRLimitedName(td, tr));
     if (keyword == '特急' && LType.textContent.includes(keyword)) {
         //Another = JRLimitedName(td, tr);
-        //console.log(LType.textContent);
-        //console.log(JRLimitedName(td, tr));
     }
     if (Type[td][tr].startsWith(keyword)) {
         //console.log("keyword=" + td + '-' + tr + keyword);
         //console.log("Another=" + td + '-' + tr + Another);
         //console.log(LType.textContent);
         if (LType.textContent == keyword) {
-            //console.log(Another);
-            //console.log(JRLimitedName(td, tr, 1));
             LType.textContent = Another;
             LName.textContent = '';
-            //console.log(td + '-' + tr + 'change');
         } else if (LType.textContent == Another) {
             LType.textContent = keyword;
             LName.textContent = '10両';

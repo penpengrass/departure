@@ -1,6 +1,5 @@
 import { NewAllLastShow, TwoLetterDistance, flagmarkerase } from "./module/firstDisplayEdit";
-import { TypeColorChange } from "./module/colorSimpleSet";
-import { rowremove, JRLimitedNameDevide, JRLimitedDevide, AllClassSetting, allTwoLettersDistance } from "./module/firstDisplayEdit";
+import { rowremove, AllClassSetting, allTwoLettersDistance } from "./module/firstDisplayEdit";
 import { doallDetailShow } from "./module/detailMainPut";
 import { comment,TDes,TType } from "./types/constants";
 import { getStationConfig } from "./main";

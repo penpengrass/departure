@@ -1,9 +1,5 @@
 import { white,blue,black,red } from './../types/color';
 import { reverseLine,LineCopy } from "../module/firstTableEdit";
-window.Dtype = new Array(Tablenum);
-for (var td = 0; td < Tablenum; td++) {
-    Dtype[td] = 0;
-}
 export var Nagahama = [51, 3, 7, 55, 57, 13];
 let TSperapid = [['大垣', '岐阜', '尾張一宮', '名古屋', '金山', '刈谷', '安城', '岡崎', '蒲郡', '豊橋', '豊橋から各駅', '浜松']];
 let TNewrapid = [['大垣', '岐阜', '尾張一宮', '名古屋', '金山', '大府', '刈谷', '安城', '岡崎', '蒲郡', '豊橋', '豊橋から各駅', '浜松']];

@@ -207,30 +207,6 @@ export function JRNewNameNumberDevide(T = Tablenum) {
     }
     //console.log(ShinNumber);
 }
-//特急などの列車名を取得
-export function JRLimitedName(td: number, tr: number, flag = 0) {
-    var LimitedName = new Array(Type[td].length);
-    var matches = new Array(Type[td].length);
-    //console.log(Type[td][tr]);
-    if (flag == 0) {
-        LimitedName[tr] = document.getElementById("TType" + (td + 1) + "" + (tr + 1))!.textContent;
-    } else if (flag == 1) {
-        LimitedName[tr] = Type[td][tr];
-    }
-    //console.log(LimitedName[tr]);
-    matches[tr] = LimitedName[tr].match(/(\D+)(\d+)(\D+)/);
-    if (matches[tr]) {
-        /*console.log(matches[tr][0] + ":" + tr);
-        console.log(matches[tr][1] + ":" + tr);
-        console.log(matches[tr][2] + ":" + tr);
-        console.log(matches[tr][3] + ":" + tr);
-        console.log(matches[tr][1] + matches[tr][1].length);*/
-        var name = matches[tr][1];
-    } else {
-        //console.log("JRLimitedNumberはマッチしない");
-    }
-    return name;
-}
 export function JRLimitedNameDevide(td: number, tr: number, name: string, _type = '特急', color = 'red') {
     if (Type[td][tr].includes(name)) {
         document.getElementById("WName" + (td + 1) + "" + (tr + 1))!.textContent = Type[td][tr].replace(_type, '');
@@ -291,14 +267,11 @@ if (window.Type === undefined) {
 //特急によって停車駅が異なるときの処理
 //numberは号数 Lnameは列車名
 export var TrainNumber = new Array(Tablenum);
-export var Lname = new Array(Tablenum);
 //console.log("detailflag=" + detailflag);
 for (var td = 0; td < Tablenum; td++) {
     TrainNumber[td] = new Array(orderNum);
-    Lname[td] = new Array(orderNum);
     for (var tr = 0; tr < Tablenums[td]; tr++) {
         TrainNumber[td][tr] = Number.parseInt(JRLimitedNumber(td, tr));
-        Lname[td][tr] = JRLimitedName(td, tr, 1);
     }
 }
 //条件で色変更

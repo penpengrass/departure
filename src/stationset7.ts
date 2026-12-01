@@ -28,9 +28,9 @@ export const JRTokaiStations: StationRegistry = {
         name: '豊橋駅',
         company: 'JR東海 名鉄線',
         tableTitles: ['飯田線 (豊川・飯田方面)', '名鉄線(東岡崎・名鉄名古屋方面)', '東海道線(浜松・静岡方面)', '東海道線(岡崎・名古屋方面)'],
+        dtype: [0, 0, 0, 1],
         file: 'index7.php',
         setup: () => {
-            Dtype[3] = 1;
             limitednumber(TT[0], 1, '特急伊那路');
         },
         onRender: () => {
@@ -175,6 +175,7 @@ export const JRTokaiStations: StationRegistry = {
         name: '名古屋駅',
         company: 'JR東海',
         tableTitles: ['東海道線(豊橋・武豊方面)', '東海道線(岐阜・大垣方面)', '中央線(多治見・中津川方面)', '関西線(四日市・松阪方面)', '高山線(美濃太田・高山方面)'],
+        dtype: [0, 0, 0, 0, 0],
         file: 'index7_T.php',
         setup: () => {
             TrainNameDevide('特急ひだ', 1, 4);
@@ -185,9 +186,5 @@ export const JRTokaiStations: StationRegistry = {
             limitednumber(TT[4], 1, '特急ひだ');
         }
     }
-}
-//Tforshow7.tsをインタフェース化した際に削除する。
-if (station == '豊橋駅') {
-    Dtype[3] = 1;
 }
 export { };

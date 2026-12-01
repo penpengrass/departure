@@ -489,6 +489,7 @@ export const JRWestStations: StationRegistry = {
         name: '米原駅',
         company: 'JR西日本',
         tableTitles: ['東海道線 彦根 草津 京都方面', '北陸線 長浜 敦賀 金沢方面', '東海道線 大垣 岐阜方面'],
+        dtype: [0, 0, 0],
         setup: () => {
             var shirasagi = [51, 1, 3, 5, 53, 7, 55, 9, 57, 11, 59, 13, 61, 15, 63];
             //var shirasagi = [51, 1, 3, 5, 53, 7, 9, 57, 11, 59, 13, 61, 15, 63, 65];

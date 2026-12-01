@@ -118,7 +118,6 @@ export const JREastShinkansenStations: StationRegistry = {
                 LimitedNumberPass(2, tr, TrainNumber[2][tr] >= 338 && TrainNumber[2][tr] < 400, TrainNumber);
                 LimitedNumberPass(2, tr, TrainNumber[2][tr] >= 556 && TrainNumber[2][tr] < 600, TrainNumber);
             }
-            window.Dtype[2] = 1;
             for (var td = 0; td < 3; td++) {
                 FDetail(Stops.JRSBobj, td, 0, "・");
                 if (trainTables[td].trains[0].stops != '') {

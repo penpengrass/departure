@@ -2,13 +2,11 @@ import { JRCeNobj, JRChNobj } from "./detailStopData/JRNadetailset";
 import { TypeTwoLetterDistance, allTimeMarkErase, JRLimitedNumber, NewAllLastShow, holiday_F, AllClassSetting, DestinationSet, TrainTypeSet, DestinationTwoLetterDistance } from "./module/firstDisplayEdit";
 import { FDetail} from "./module/detailMainPut";
 import { DetailReplace, DetailReplace_Set, SpecialStop } from "./module/detailSimpleEdit";
-import { TrainNumber } from "./module/firstDisplayEdit";
 import { LastLetterRemove, doallDetailShow } from "./module/detailMainPut";
 import * as Stops from "./detailStopData/JRNadetailset";
 import { allJRNagoyaColor } from "./typeColor";
 import { trainTables } from "./types/trainTable";
 import { TType, TDes } from "./types/constants";
-Dtype = [0, 0, 0, 0, 0];
 DetailLength = [3, 3, 3, 3, 3];
 DestinationSet();
 for (var tr = 0; tr < orderNum; tr++) {
@@ -18,7 +16,8 @@ for (var tr = 0; tr < orderNum; tr++) {
 for (var tr = 0; tr < orderNum; tr++) {
     if (Type[1][tr].includes('特急') || Type[1][tr].includes('ﾎｰﾑﾗｲﾅｰ')) {
         FDetail(JRCeNobj, 1, tr, "・");
-        if (Stops.Nagahama.includes(TrainNumber[1][tr])) {
+        const _Number=trainTables[1].trains[tr].trainNumber ?? NaN;
+        if (Stops.Nagahama.includes(_Number)) {
             DetailReplace(1, tr, '米原', '米原・長浜');
         }
         document.getElementById('TDetail' + (2) + '' + (tr + 1))!.textContent = trainTables[1].trains[tr].stops ?? "";
@@ -49,7 +48,6 @@ for (var tr = 0; tr < orderNum; tr++) {
 //td_detail++;
 var HidaDtype = 0;
 console.log("-----ここから高山方面の詳細表示-----");
-console.log(TrainNumber);
 for (var tr = 0; tr < orderNum; tr++) {
     var HidaNumber = trainTables[4].trains[tr].trainNumber ?? NaN;
     if (HidaNumber == 9) {

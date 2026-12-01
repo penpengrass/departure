@@ -1,15 +1,12 @@
 import { DetailReplace_Set_One } from "../module/detailSimpleEdit";
 import { DeleteStopping, AddStopping } from "../module/firstDetailEdit";
-import { TrainNumber, Lname } from "../module/firstDisplayEdit";
+import { TrainNumber } from "../module/firstDisplayEdit";
 import { trainTables } from "../types/trainTable";
 import { oozora, airport, Tohakodate } from "./Hodetailset";
-console.log(Lname[0]);
-console.log(TrainNumber[0]);
 if (station == '札幌駅') {
     if (TrainNumber[1] > 173 || TrainNumber[1] < 29) {
         AddStopping(airport, '札幌', '白石');
     }
-    console.log(Lname[0]);
     if (Type[0][0].includes('おおぞら')) {
         if (TrainNumber[0] == 9) {
             AddStopping(oozora, '新得', '十勝清水');

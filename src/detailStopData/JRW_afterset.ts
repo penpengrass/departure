@@ -24,7 +24,6 @@ export var JRobj = {//色は文字
 };
 
 export function JRMaibara_Detail() {
-    Dtype[2] = 0;
     limited = LineCopy(Alimited);
     var Name_11 = document.getElementById('TName11');
     var _TrainNumber_ToTsuruga = trainTables[1].trains[0].trainNumber;
