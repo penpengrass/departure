@@ -1,9 +1,3 @@
-window.orders = new Array(orderNum);
-let hours = new Array(orderNum);
-for (let or = 0; or < orders.length; or++) {
-    orders[or] = 0;
-    hours[or] = 0;
-}
 export function koshin() {
     location.reload();
 }

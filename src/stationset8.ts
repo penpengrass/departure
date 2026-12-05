@@ -58,12 +58,13 @@ export const JRHokkaidouStations: StationRegistry = {
         name: '札幌駅',
         company: 'JR北海道',
         nonGouFlag: 0,
+        dtype: [0, 0, 0, 0, 0],
         tableTitles: ['苫小牧 東室蘭 函館 帯広 釧路方面', '新千歳空港方面', '岩見沢 旭川 網走 稚内方面', '手稲 小樽 倶知安方面', 'あいの里教育大 当別方面'],
         setup: () => {
-            var selectstation = ['新千歳空港'];
-            var selectstation2 = ['新千歳空港', '苫小牧', '千歳', '札幌', '北広島'];
-            var kamui = [7, 19, 21, 29, 31, 35, 43, 45];
-            var lilac = [1, 3, 5, 11, 13, 17, 23, 25, 27, 33, 37, 39, 41];
+            const selectstation = ['新千歳空港'];
+            const selectstation2 = ['新千歳空港', '苫小牧', '千歳', '札幌', '北広島'];
+            const kamui = [7, 19, 21, 29, 31, 35, 43, 45];
+            const lilac = [1, 3, 5, 11, 13, 17, 23, 25, 27, 33, 37, 39, 41];
             limitedjustnumber2(TT[2], kamui, '特急カムイ');
             limitednumber2(TT[2], lilac, '特急ライラック');
             limitednumber(TT[2], 1, '特急オホーツク');
@@ -106,13 +107,12 @@ export const JRHokkaidouStations: StationRegistry = {
             limitednumber(TT[0], 1, 'おおぞら');
             limitednumber(TT[0], 1, 'とかち');
             limitedjustnumber(TT[1], 10, ['普通', '区間快速エアポート', '快速エアポート', '特別快速エアポート']);
-            var airportO = [27, 31, 35, 41, 47, 53, 59, 65, 71, 77, 83, 89, 95, 111, 117, 123, 131, 135, 141, 145, 151, 155];
+            const airportO = [27, 31, 35, 41, 47, 53, 59, 65, 71, 77, 83, 89, 95, 111, 117, 123, 131, 135, 141, 145, 151, 155];
             limitednumber2(TT[3], airportO, '快速エアポート')
         },
         onRender: () => {
             DestinationSet();
             JRHokkaidouLimited();
-            console.log(trainTables)
             for (var tr = 0; tr < orderNum; tr++) {
                 var LType2 = document.getElementById('TType' + 2 + (tr + 1));
                 var LWType2 = document.getElementById('WType' + 2 + (tr + 1));
@@ -166,7 +166,6 @@ export const JRHokkaidouStations: StationRegistry = {
                 if (Type[1][tr].includes('快速エアポート')) {
                     trainTables[1].trains[tr].type += '号';
                 }
-                console.log(trainTables[1].trains[tr]?.type.length)
                 if (trainTables[1].trains[tr]?.type.length > 11) {
                     LType2!.style.transform = "scaleX(0.85)" + "translate(-6%,0%)";
                 }
@@ -254,6 +253,7 @@ export const JRHokkaidouStations: StationRegistry = {
         name: '新函館北斗駅',
         company: 'JR北海道',
         nonGouFlag: 0,
+        dtype: [0, 0, 0],
         tableTitles: ['新青森 東京方面', '函館 札幌方面'],
         setup: () => {
             var hayabusa = [10, 12, 16, 18, 24, 28, 32, 36, 40, 44, 96];

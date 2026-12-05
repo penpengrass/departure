@@ -15,8 +15,6 @@ declare global {
     var Tablenums: number[]; // 各表の列数
     var orderNum: number;
     var TT: any;            // 時刻表データ構造（まずは any にする）
-    var orders: number[];     // js 内で書き換えるので var/let 相当で宣言
-    var next: number;
     var Indexfile: string;
     var Type: any[];
     var Des: any[];

@@ -19,6 +19,7 @@ import { JRShikokuStations } from "./stationset9";
 import { JRKyushuStations } from "./stationset10";
 import { TobuStations } from "./stationset11";
 import { readPhpInitialData } from "./bootstrap/phpInitialData";
+import { next } from "./module/timeInfoSet";
 
 const phpInitialData = readPhpInitialData();
 TT = phpInitialData.timetableData;
@@ -28,6 +29,10 @@ orderNum = phpInitialData.orderCount;
 Tablenums = phpInitialData.tableColumnCounts;
 const TableTitle = new Array(Tablenum);
 export const pageFileName = phpInitialData.fileName;
+var orders = new Array(orderNum);
+for (let or = 0; or < orders.length; or++) {
+    orders[or] = 0;
+}
 // --- 新方式の適用チェック ---
 //const config = KintetsuStations[window.station];
 /*if (config) {

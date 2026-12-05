@@ -57,20 +57,11 @@ function Kyukokumei(td: number, tr: number, _initial: string) {
     //console.log(matches[tr]);
     var d_Tag = document.getElementById('TDes' + (td + 1) + (tr + 1));
     if (matches && d_Tag) {
-        console.log(td + ':' + tr + _initial + " " + ' はマッチする');
-        console.log(matches);
+        //console.log(td + ':' + tr + _initial + " " + ' はマッチする');
         const left = _initial;
         const right = matches[1];
-        /*console.log(matches[tr][0] + ":" + tr);
-        console.log(matches[tr][1] + ":" + tr);
-        console.log(matches[tr][2] + ":" + tr);*/
         // DesRightのinlineスタイルを条件に応じて決定
         let desRightStyle = '';
-        /*if (matches[2].length > 3) {
-            desRightStyle = ' style="display:inline-block;transform:scaleX(0.75) translate(-20%,0%)"';
-        } else if (station == '糸崎駅' && matches[2].length > 2) {
-            desRightStyle = ' style="display:inline-block;transform:scaleX(0.65) translate(-25%,0%)"';
-        }*/
         // DesLeftのinlineスタイルを条件に応じて決定
         let desLeftStyle = '';
         if (left.length == 2) {
@@ -79,9 +70,6 @@ function Kyukokumei(td: number, tr: number, _initial: string) {
         }
         if (right.length == 2) {
             desRightStyle = ' style="translate:-15% 0%;letter-spacing:1em; text-indent:0.7em"';
-            /* document.getElementById(Tab[td][tr])!.style.letterSpacing =
-              + "1em";
-         document.getElementById(Tab[td][tr])!.style.textIndent += Indent + "em";*/
         } else if (right.length == 3) {
 
         }

@@ -1,4 +1,4 @@
-window.next = 0;//終電の時1にする
+export var next = 0;//終電の時1にする
 let TaRow = 1;//TaRowは縦のセル番号-1
 let Sempatsu_flag = 0;//先発が決定したら1にする
 let exception = 0;

@@ -38,7 +38,5 @@ for (let td = 0; td < Tablenum; td++) {
 }
 DestinationSet();
 allJRC_Reduction();
-if (holidayflag == 1) {
-    holiday_F(station);
-}
+holiday_F(station);
 NewAllLastShow();
